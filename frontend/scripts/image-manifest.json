@@ -1,0 +1,282 @@
+[
+  {
+    "id": "1",
+    "name": "Apple iPhone 15 Pro",
+    "color": "Natural Titanium",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "2",
+    "name": "Apple iPhone 15",
+    "color": "Blue",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "3",
+    "name": "Apple iPhone 14 Pro",
+    "color": "Deep Purple",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "4",
+    "name": "Apple iPhone 14",
+    "color": "Midnight",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "5",
+    "name": "Apple iPhone 13",
+    "color": "Starlight",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "6",
+    "name": "Apple iPhone 12",
+    "color": "Black",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "7",
+    "name": "Samsung Galaxy S24 Ultra",
+    "color": "Titanium Gray",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "8",
+    "name": "Samsung Galaxy S23 Ultra",
+    "color": "Phantom Black",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "9",
+    "name": "Samsung Galaxy S24",
+    "color": "Onyx Black",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "10",
+    "name": "Samsung Galaxy S23",
+    "color": "Cream",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "11",
+    "name": "Samsung Galaxy A55",
+    "color": "Awesome Navy",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "12",
+    "name": "OnePlus 12",
+    "color": "Flowy Emerald",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "13",
+    "name": "OnePlus 11",
+    "color": "Titan Black",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "14",
+    "name": "OnePlus Nord 4",
+    "color": "Mercurial Silver",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "15",
+    "name": "Google Pixel 8 Pro",
+    "color": "Bay",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "16",
+    "name": "Google Pixel 8",
+    "color": "Obsidian",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "17",
+    "name": "Google Pixel 7",
+    "color": "Snow",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "18",
+    "name": "Nothing Phone (2)",
+    "color": "Dark Gray",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "19",
+    "name": "Nothing Phone (2a)",
+    "color": "Milk",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  },
+  {
+    "id": "20",
+    "name": "Xiaomi 14",
+    "color": "Jade Green",
+    "images": {
+      "front": "",
+      "back": "",
+      "side": "",
+      "camera": ""
+    },
+    "source": "",
+    "license": "",
+    "approved": false
+  }
+]

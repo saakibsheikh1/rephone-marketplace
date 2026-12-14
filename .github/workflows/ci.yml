@@ -1,0 +1,99 @@
+﻿name: RePhone CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: frontend
+        env:
+          VITE_API_URL: /api
+        run: npm run build
+
+      - name: Upload frontend artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+
+  backend:
+    name: Backend Validation and Packaging
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: backend
+        run: npm ci --omit=dev
+
+      - name: Validate JavaScript
+        working-directory: backend
+        run: find src -name "*.js" -exec node --check {} \;
+
+      - name: Security audit
+        working-directory: backend
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Package Lambda
+        working-directory: backend
+        run: |
+          mkdir -p ../build
+          zip -qr ../build/backend.zip src node_modules package.json package-lock.json
+
+      - name: Upload Lambda artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-lambda
+          path: build/backend.zip
+
+  terraform:
+    name: Terraform Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform format check
+        working-directory: infrastructure/environments/demo
+        run: terraform fmt -check -recursive
+
+      - name: Terraform initialization
+        working-directory: infrastructure/environments/demo
+        run: terraform init -backend=false
+
+      - name: Terraform validation
+        working-directory: infrastructure/environments/demo
+        run: terraform validate

@@ -1,0 +1,20 @@
+{
+  "Rules": [
+    {
+      "ID": "RePhoneBackupRetention",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "database-backups/"
+      },
+      "Expiration": {
+        "Days": 30
+      },
+      "NoncurrentVersionExpiration": {
+        "NoncurrentDays": 1
+      },
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 1
+      }
+    }
+  ]
+}

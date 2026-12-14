@@ -1,0 +1,77 @@
+﻿name: RePhone AWS Deployment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: rephone-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy RePhone to AWS
+    runs-on: ubuntu-latest
+    environment: demo
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-southeast-2
+
+      - name: Build frontend
+        working-directory: frontend
+        env:
+          VITE_API_URL: /api
+        run: |
+          npm ci
+          npm run build
+
+      - name: Package backend
+        working-directory: backend
+        run: |
+          npm ci --omit=dev
+          mkdir -p ../build
+          zip -qr ../build/backend.zip src node_modules package.json package-lock.json
+
+      - name: Deploy Lambda
+        run: |
+          aws lambda update-function-code \
+            --function-name rephone-backend \
+            --zip-file fileb://build/backend.zip
+
+          aws lambda wait function-updated \
+            --function-name rephone-backend
+
+      - name: Deploy frontend to S3
+        env:
+          FRONTEND_BUCKET: ${{ vars.FRONTEND_BUCKET }}
+        run: |
+          aws s3 sync frontend/dist/ "s3://${FRONTEND_BUCKET}/" \
+            --exclude "raw-images/*"
+
+      - name: Invalidate CloudFront cache
+        env:
+          DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "$DISTRIBUTION_ID" \
+            --paths "/*"
+
+      - name: Deployment smoke test
+        env:
+          WEBSITE_URL: ${{ vars.WEBSITE_URL }}
+        run: |
+          curl --fail --retry 5 --retry-delay 10 "$WEBSITE_URL/"
+          curl --fail --retry 5 --retry-delay 10 "$WEBSITE_URL/api/products"

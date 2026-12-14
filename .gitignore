@@ -1,0 +1,59 @@
+﻿node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+*.zip
+*.log
+crash.log
+coverage/
+build/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+credentials
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-dev/
+backend.zip
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.example.tfvars
+*.tfplan
+crash.log
+
+# Database and backups
+*.db
+*.sqlite
+*.sqlite3
+backups/
+database-backups/
+rephone-users.json
+rephone-orders.json
+rephone-products.json
+
+# Customer exports
+rephone-customers-*.csv
+
+# Logs
+*.log
+
